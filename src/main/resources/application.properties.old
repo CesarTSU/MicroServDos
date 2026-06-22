@@ -1,0 +1,21 @@
+#name
+spring.application.name=MicroServDos
+
+#****** Con esto configuramos el laragon asi que intentar ocupar mismo puerto y config*****
+spring.datasource.url=jdbc:mysql://127.0.0.1:3306/db_MicroServDosd?createDatabaseIfNotExist=true
+spring.datasource.username=root
+spring.datasource.password=
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+# ****** CONFIGURACIÓN *****
+# 1. Con esto podemos evitar que se genere conflicto 
+#***Este de abajo es importante con este yo tomo la base de datos como manual para que se deje de crear sola Si es que ocupamos el none****
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+
+# 2. Encendemos Flyway
+spring.flyway.enabled=true
+# Esto permite que si ya hay tablas, Flyway no de error y empiece desde la V1
+spring.flyway.baseline-on-migrate=true
+# Con este creamos la ruta para las tablas se crea en resorces foldes y luego db y luego migration
+spring.flyway.locations=classpath:db/migration

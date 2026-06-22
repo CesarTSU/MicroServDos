@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: MicroServDos
+  datasource:
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3306/db_MicroServDos?createDatabaseIfNotExist=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+  jpa:
+    show-sql: false
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+
+server:
+  port: ${PORT:8081}
